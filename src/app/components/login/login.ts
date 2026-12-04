@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Login } from '../../services/login.service';
 
 @Component({
   imports: [],
@@ -7,5 +8,13 @@ import { Component } from '@angular/core';
   templateUrl: './login.html',
 })
 export class LoginComponent {
-  logar() {}
+  constructor(private loginService: Login) {}
+
+  logar() {
+    this.loginService.doLogin();
+  }
+
+  deslogar() {
+    this.loginService.doLogout();
+  }
 }
